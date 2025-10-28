@@ -20,7 +20,11 @@ public class DashOrderService implements DashOrderUseCase {
 
         String replaced = dashEntityDTO.getDashIn().replace("-", "");
         while (index < replaced.length()) {
-            builder.append(replaced.substring(index, index + dashEntityDTO.getKey()));
+            if (replaced.length() - index < dashEntityDTO.getKey()) {
+                builder.append(replaced.substring(index, replaced.length()));
+            } else {
+                builder.append(replaced.substring(index, index + dashEntityDTO.getKey()));
+            }
             builder.append("-");
             index += dashEntityDTO.getKey();
         }
